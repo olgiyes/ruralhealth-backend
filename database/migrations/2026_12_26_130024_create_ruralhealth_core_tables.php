@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        // 1. ጤና ኬላዎች እና ጤና ጣቢያዎች
+        // 1. Health Center 
         Schema::create('facilities', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->string('name');
@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->timestamps();
         });
 
-        // 2. የታወቁ ሰራተኞች ዝርዝር (Auto-Approval Roster)
+        // 2. Approval Extention (Auto-Approval Roster)
         Schema::create('authorized_staff', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->string('employee_id')->unique();
@@ -32,7 +32,7 @@ return new class extends Migration {
             $table->foreign('facility_id')->references('id')->on('facilities')->nullOnDelete();
         });
 
-        // 3. ዋናው Users Table (Device Binding & Account Status ጋር)
+        // 3.Main User Table(Device Binding & Account Status ጋር)
         Schema::create('users', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->string('employee_id')->unique()->nullable();
